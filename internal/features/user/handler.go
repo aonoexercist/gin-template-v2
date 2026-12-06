@@ -26,7 +26,6 @@ func (h *Handler) Create(c *gin.Context) {
 		h.fail(c, err)
 		return
 	}
-	c.Header("Location", c.Request.URL.Path+"/"+u.ID.String())
 	httpx.JSON(c, http.StatusCreated, newUserResponse(u))
 }
 
