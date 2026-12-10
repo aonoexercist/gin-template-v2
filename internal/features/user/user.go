@@ -10,7 +10,7 @@ import (
 )
 
 // User is the sqlc row type. No hand-written copy, no mapper to keep
-// in sync: add a column in the migration + query.sql and it appears here.
+// in sync: add a column in the migration + user.sql and it appears here.
 type User = dbgen.User
 
 var (
