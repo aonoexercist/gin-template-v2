@@ -56,7 +56,7 @@ feature: ## Scaffold a new feature: make feature name=posts [field=title]
 
 ##@ Database
 .PHONY: sqlc migrate-up migrate-down migrate-status migrate-create db-up db-psql
-sqlc: ## Regenerate Go code from SQL (internal/features/*/queries.sql)
+sqlc: ## Regenerate Go code from SQL (internal/features/*/*.sql)
 	sqlc generate
 
 migrate-up: ## Apply all pending migrations
