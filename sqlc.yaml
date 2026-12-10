@@ -1,5 +1,5 @@
 version: "2"
-# One shared generated package. Each feature still owns its own query.sql.
+# One shared generated package. Each feature still owns its own <feature>.sql.
 # sqlc reads the goose migrations as the schema (the "-- +goose Down" parts are ignored).
 overrides:
   go:
@@ -14,7 +14,7 @@ sql:
     engine: postgresql
     schema: db/migrations
     queries:
-      - internal/features/*/query.sql
+      - internal/features/*/*.sql
     gen:
       go:
         package: dbgen
