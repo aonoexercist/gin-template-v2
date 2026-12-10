@@ -72,7 +72,7 @@ internal/
       handler.go              # HTTP handlers for login/logout/sessions
       service.go              # Session lifecycle, password & token logic
       provider.go             # OAuth provider registry & Google token verifier
-      query.sql               # sqlc SQL queries for sessions & credentials
+      auth.sql                # sqlc SQL queries for sessions & credentials
       route.go                # Route registration (/api/v1/auth/*)
     health/                   # Operational health probes (/healthz, /readyz)
       health.go               # Handlers & router registration
@@ -80,7 +80,7 @@ internal/
       user.go                 # User DTOs and models
       handler.go              # HTTP handlers for user CRUD
       service.go              # User business logic
-      query.sql               # sqlc SQL queries for users
+      user.sql                # sqlc SQL queries for users
       route.go                # Route registration (/api/v1/users/*)
   platform/                   # Shared technical infrastructure (no business logic)
     database/                 # pgxpool PostgreSQL connection pool initializer
@@ -110,7 +110,7 @@ HTTP Request → Router → Middleware → Feature Handler → Feature Service �
 ```
 
 - Features **never** import other features directly. Shared utilities, middleware, and common models reside in `internal/platform/`.
-- Features define their persistence queries in local `query.sql` files, which `sqlc` compiles into the shared `internal/platform/dbgen` package.
+- Features define their persistence queries in local `<feature>.sql` files, which `sqlc` compiles into the shared `internal/platform/dbgen` package.
 
 ---
 
@@ -416,7 +416,7 @@ Pick the field that matches what the entity is: `title` suits content with a hea
 #### What it creates
 
 - The database migration in `db/migrations/<timestamp>_create_<feature>_table.sql` (columns: `id`, the chosen field, `created_at`, `updated_at`)
-- `internal/features/<feature>/query.sql` with standard CRUD queries
+- `internal/features/<feature>/<feature>.sql` with standard CRUD queries
 - `internal/features/<feature>/<feature>.go` (models, DTOs, and response mappers)
 - `internal/features/<feature>/service.go` (business logic)
 - `internal/features/<feature>/handler.go` (HTTP handlers with domain response mapping)
@@ -499,7 +499,7 @@ mkdir -p internal/features/posts
 
 Create the following files:
 
-1. **`internal/features/posts/query.sql`** (sqlc queries):
+1. **`internal/features/posts/posts.sql`** (sqlc queries):
    ```sql
    -- name: CreatePost :one
    INSERT INTO posts (user_id, title, content)
@@ -667,7 +667,7 @@ Create the following files:
 
 ### Step 3: Generate Code with sqlc
 
-`sqlc.yaml` is pre-configured with wildcard query loading (`internal/features/*/query.sql`), so you **do not** need to edit `sqlc.yaml`. Simply run:
+`sqlc.yaml` is pre-configured with wildcard query loading (`internal/features/*/*.sql`), so you **do not** need to edit `sqlc.yaml`. Simply run:
 
 ```bash
 make sqlc
