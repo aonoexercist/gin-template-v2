@@ -81,8 +81,8 @@ echo "  ✓ Created migration: ${MIGRATION_FILE}"
 # 2. Create feature directory and files
 mkdir -p "$FEATURE_DIR"
 
-# query.sql
-cat <<EOF > "${FEATURE_DIR}/query.sql"
+# <feature>.sql
+cat <<EOF > "${FEATURE_DIR}/${FEATURE}.sql"
 -- name: Create${TYPE_NAME} :one
 INSERT INTO ${FEATURE} (${FIELD})
 VALUES (\$1)
@@ -112,7 +112,7 @@ RETURNING id, ${FIELD}, created_at, updated_at;
 -- name: Delete${TYPE_NAME} :execrows
 DELETE FROM ${FEATURE} WHERE id = \$1;
 EOF
-echo "  ✓ Created ${FEATURE_DIR}/query.sql"
+echo "  ✓ Created ${FEATURE_DIR}/${FEATURE}.sql"
 
 # <feature>.go
 cat <<EOF > "${FEATURE_DIR}/${FEATURE}.go"
