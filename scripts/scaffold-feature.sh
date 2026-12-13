@@ -96,7 +96,7 @@ WHERE id = \$1;
 -- name: List${TYPE_NAME}s :many
 SELECT id, ${FIELD}, created_at, updated_at
 FROM ${FEATURE}
-ORDER BY created_at DESC, id
+ORDER BY created_at DESC, id DESC
 LIMIT sqlc.arg(page_limit) OFFSET sqlc.arg(page_offset);
 
 -- name: Count${TYPE_NAME}s :one
